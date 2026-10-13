@@ -1,0 +1,20 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 fw-bold">Turno #<%= @appointment.id %></h1>
+  <a class="btn btn-outline-dark" href="<%= admin_appointments_path %>">Volver a turnos</a>
+</div>
+
+<div class="card shadow-soft">
+  <div class="card-body p-4">
+    <div class="row g-3">
+      <div class="col-md-6"><strong>Cliente:</strong><br><%= @appointment.full_name %><%= " (cuenta registrada)" if @appointment.user.present? %></div>
+      <div class="col-md-6"><strong>Email:</strong><br><%= @appointment.email %></div>
+      <div class="col-md-6"><strong>Teléfono:</strong><br><%= @appointment.phone.presence || "No informado" %></div>
+      <div class="col-md-6"><strong>Servicio:</strong><br><%= @appointment.service_type %></div>
+      <div class="col-md-6"><strong>Turno solicitado:</strong><br><%= @appointment.preferred_date.strftime("%d/%m/%Y") %> - <%= @appointment.preferred_time %></div>
+      <div class="col-md-6"><strong>Pedido el:</strong><br><%= @appointment.created_at.strftime("%d/%m/%Y %H:%M") %></div>
+      <% if @appointment.notes.present? %>
+        <div class="col-12"><strong>Notas:</strong><br><%= @appointment.notes %></div>
+      <% end %>
+    </div>
+  </div>
+</div>

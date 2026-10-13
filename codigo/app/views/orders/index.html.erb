@@ -1,0 +1,109 @@
+<h1 class="h3 fw-bold mb-3">Mis pedidos</h1>
+
+<h2 class="h5 fw-bold mb-3">Compras</h2>
+<% if @orders.empty? %>
+  <div class="card shadow-soft mb-4">
+    <div class="card-body p-4 text-muted">
+      Todavía no hiciste ninguna compra. <a href="<%= products_path %>">Ver productos</a>
+    </div>
+  </div>
+<% else %>
+  <div class="card shadow-soft mb-4">
+    <div class="card-body p-4">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @orders.each do |order| %>
+              <tr>
+                <td>#<%= order.id %></td>
+                <td><%= order.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                <td><span class="badge text-bg-secondary"><%= order.status %></span></td>
+                <td>$ <%= order.total.to_i %></td>
+                <td><a class="btn btn-sm btn-outline-dark" href="<%= order_path(order) %>">Ver detalle</a></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<h2 class="h5 fw-bold mb-3">Bicicletas personalizadas</h2>
+<% if @custom_quotes.empty? %>
+  <div class="card shadow-soft mb-4">
+    <div class="card-body p-4 text-muted">
+      Todavía no pediste ninguna bici personalizada. <a href="<%= new_custom_quote_path %>">Pedir presupuesto</a>
+    </div>
+  </div>
+<% else %>
+  <div class="card shadow-soft mb-4">
+    <div class="card-body p-4">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo de bici</th>
+              <th>Presupuesto</th>
+              <th>Detalles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @custom_quotes.each do |quote| %>
+              <tr>
+                <td><%= quote.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                <td><%= quote.bike_type %></td>
+                <td><%= quote.budget_range %></td>
+                <td class="text-muted small"><%= [quote.frame_size, quote.color, quote.brakes, quote.gears].reject(&:blank?).join(" · ") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<h2 class="h5 fw-bold mb-3">Turnos de service</h2>
+<% if @appointments.empty? %>
+  <div class="card shadow-soft">
+    <div class="card-body p-4 text-muted">
+      Todavía no sacaste ningún turno. <a href="<%= new_appointment_path %>">Sacar turno</a>
+    </div>
+  </div>
+<% else %>
+  <div class="card shadow-soft">
+    <div class="card-body p-4">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Turno</th>
+              <th>Servicio</th>
+              <th>Pedido el</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @appointments.each do |appointment| %>
+              <tr>
+                <td><%= appointment.preferred_date.strftime("%d/%m/%Y") %> <%= appointment.preferred_time %></td>
+                <td><%= appointment.service_type %></td>
+                <td><%= appointment.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<% end %>

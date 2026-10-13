@@ -1,0 +1,95 @@
+<div class="card shadow-soft" style="max-width: 760px;">
+  <div class="card-body p-4">
+    <%= form_with model: [:admin, product], local: true, data: {
+          cloudinary_upload: "1",
+          cloudinary_cloud_name: ENV["CLOUDINARY_CLOUD_NAME"].to_s,
+          cloudinary_upload_preset: ENV["CLOUDINARY_UPLOAD_PRESET"].to_s,
+          cloudinary_folder: (ENV["CLOUDINARY_FOLDER"].presence || "megabike/products")
+        } do |f| %>
+      <% if product.image_url.to_s.strip != "" %>
+        <div class="mb-3">
+          <div
+            class="mbk-admin-img-preview"
+            data-cloudinary-preview
+            style="--mbk-img: url('<%= product.image_url %>');"
+          ></div>
+        </div>
+      <% else %>
+        <div class="mb-3">
+          <div class="mbk-admin-img-preview" data-cloudinary-preview style="display:none;"></div>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= f.label :name, "Nombre", class: "form-label" %>
+        <%= f.text_field :name, class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :description, "Descripcion", class: "form-label" %>
+        <%= f.text_area :description, class: "form-control", rows: 4 %>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <%= f.label :brand_id, "Marca", class: "form-label" %>
+          <%= f.collection_select :brand_id, @brands, :id, :name, { prompt: "Seleccionar marca" }, class: "form-select", required: true %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :category_id, "Categoria / Componente", class: "form-label" %>
+          <%= f.collection_select :category_id, @categories, :id, :name, { prompt: "Seleccionar categoria" }, class: "form-select", required: true %>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <%= f.label :image_url, "Foto (URL)", class: "form-label" %>
+        <div class="row g-2">
+          <div class="col-12 col-md-7">
+            <%= f.url_field :image_url, class: "form-control", placeholder: "Pega el link de la foto (https://...)", data: { cloudinary_url: "1" } %>
+          </div>
+          <div class="col-12 col-md-5">
+            <input class="form-control" type="file" accept="image/*" data-cloudinary-file />
+          </div>
+        </div>
+        <div class="form-text" data-cloudinary-status>
+          Podes pegar una URL o subir una imagen (Cloudinary). Recomendacion: usa una imagen horizontal y con buena luz.
+        </div>
+      </div>
+
+      <div class="row g-3 mt-1">
+        <div class="col-md-4">
+          <%= f.label :price, "Precio", class: "form-label" %>
+          <%= f.number_field :price, step: 1, class: "form-control" %>
+        </div>
+        <div class="col-md-4">
+          <%= f.label :stock, (product.persisted? ? "Stock actual" : "Stock inicial"), class: "form-label" %>
+          <% if product.persisted? %>
+            <input type="text" class="form-control" value="<%= product.stock %>" disabled>
+            <div class="form-text">Para cambiarlo, usá <a href="<%= admin_product_stock_movements_path(product) %>">Movimientos de stock</a>.</div>
+          <% else %>
+            <%= f.number_field :stock, class: "form-control", value: (product.stock || 0) %>
+          <% end %>
+        </div>
+        <div class="col-md-4">
+          <%= f.label :active, "Activo", class: "form-label" %>
+          <%= f.select :active, [["Si", true], ["No", false]], {}, class: "form-select" %>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <%= f.submit "Guardar", class: "btn btn-dark" %>
+        <a class="btn btn-outline-dark" href="/admin/products">Volver</a>
+      </div>
+
+      <% if product.errors.any? %>
+        <div class="alert alert-danger mt-3">
+          <ul class="mb-0">
+            <% product.errors.full_messages.each do |m| %>
+              <li><%= m %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

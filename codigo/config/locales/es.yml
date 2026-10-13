@@ -1,0 +1,34 @@
+es:
+  mega_bike: "Mega Bike"
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      taken: "ya está en uso"
+      blank: "no puede estar en blanco"
+      invalid: "no es válido"
+      too_short: "es demasiado corto (mínimo %{count} caracteres)"
+      confirmation: "no coincide"
+      required: "no puede estar en blanco"
+
+  activerecord:
+    errors:
+      messages:
+        taken: "ya está en uso"
+        blank: "no puede estar en blanco"
+        invalid: "no es válido"
+        too_short: "es demasiado corto (mínimo %{count} caracteres)"
+        confirmation: "no coincide"
+        required: "no puede estar en blanco"
+
+    attributes:
+      product:
+        brand: "Marca"
+        category: "Categoría"
+      appointment:
+        preferred_date: "Fecha preferida"
+        preferred_time: "Horario preferido"
+      stock_movement:
+        quantity: "Cantidad"
+        reason: "Justificación"
+        movement_type: "Tipo de movimiento"

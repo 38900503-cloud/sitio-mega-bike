@@ -1,0 +1,92 @@
+<% wa = support_whatsapp_url %>
+
+<div class="d-flex align-items-end justify-content-between gap-3 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">FAQ</h1>
+    <div class="text-muted">Respuestas rápidas. Si necesitás algo más, escribinos por WhatsApp.</div>
+  </div>
+  <% if wa.present? %>
+    <a class="btn btn-warning" href="<%= wa %>" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+  <% end %>
+</div>
+
+<div class="card shadow-soft">
+  <div class="card-body p-4 p-md-5">
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="h1">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1" aria-expanded="true" aria-controls="c1">
+            Como agendo un turno?
+          </button>
+        </h2>
+        <div id="c1" class="accordion-collapse collapse show" aria-labelledby="h1" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Entra a <strong>Servicios</strong>, completa el formulario y te llega la confirmacion por mail.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="h2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2" aria-expanded="false" aria-controls="c2">
+            Que horarios de turnos manejan?
+          </button>
+        </h2>
+        <div id="c2" class="accordion-collapse collapse" aria-labelledby="h2" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Horarios disponibles: <strong>08:30 a 13:30</strong> y <strong>16:00 a 19:00</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="h3">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3" aria-expanded="false" aria-controls="c3">
+            Hacen envios?
+          </button>
+        </h2>
+        <div id="c3" class="accordion-collapse collapse" aria-labelledby="h3" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Si. Te confirmamos costo y tiempos al finalizar la compra o por WhatsApp.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="h4">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c4" aria-expanded="false" aria-controls="c4">
+            Como pido una bici personalizada?
+          </button>
+        </h2>
+        <div id="c4" class="accordion-collapse collapse" aria-labelledby="h4" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Entra a <strong>Personalizado</strong>, elegi tus preferencias y envia el pedido. Nos llega por mail con los detalles.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="h5">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c5" aria-expanded="false" aria-controls="c5">
+            Que medios de pago aceptan?
+          </button>
+        </h2>
+        <div id="c5" class="accordion-collapse collapse" aria-labelledby="h5" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Aceptamos efectivo, transferencia y tarjetas (segun disponibilidad).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <% if wa.present? %>
+      <div class="mt-4 d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-dark" href="<%= wa %>" target="_blank" rel="noopener">
+          Tengo otra duda: WhatsApp
+        </a>
+      </div>
+    <% end %>
+  </div>
+</div>

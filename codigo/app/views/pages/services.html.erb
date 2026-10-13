@@ -1,0 +1,27 @@
+<div class="card shadow-soft">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h3 fw-bold mb-2">Servicios de taller</h1>
+    <p class="text-muted mb-4">
+      Precios de referencia. El costo final se confirma al revisar la bicicleta. Sacá tu turno online y te confirmamos por mail.
+    </p>
+
+    <div class="row g-3">
+      <% @services.each do |s| %>
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded-4 h-100 d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <div class="fw-bold"><%= s[:name] %></div>
+              <div class="text-muted small"><%= s[:description] %></div>
+            </div>
+            <div class="badge mbk-price text-nowrap">$ <%= s[:price] %></div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-4 d-flex flex-wrap gap-2">
+      <a class="btn btn-dark" href="/appointments/new">Sacar turno</a>
+      <a class="btn btn-outline-dark" href="/custom_quotes/new">Pedir presupuesto personalizado</a>
+    </div>
+  </div>
+</div>

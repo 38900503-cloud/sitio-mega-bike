@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 fw-bold mb-0">Confirmar compra</h1>
+  <a class="btn btn-outline-dark" href="/cart">Volver al carrito</a>
+</div>
+<div class="card shadow-soft"><div class="card-body p-4">
+  <p class="text-muted">Completá tus datos para finalizar la compra. No necesitás crear una cuenta.</p>
+  <%= form_with model: @order, local: true do |f| %>
+    <% if @order.errors.any? %><div class="alert alert-danger"><ul class="mb-0"><% @order.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div><% end %>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6"><%= f.label :customer_name, "Nombre y apellido", class: "form-label" %><%= f.text_field :customer_name, class: "form-control", required: true %></div>
+      <div class="col-md-6"><%= f.label :customer_email, "Email", class: "form-label" %><%= f.email_field :customer_email, class: "form-control", required: true %></div>
+      <div class="col-md-6"><%= f.label :customer_phone, "Teléfono", class: "form-label" %><%= f.telephone_field :customer_phone, class: "form-control", required: true %></div>
+      <div class="col-12"><%= f.label :delivery_notes, "Notas de entrega (opcional)", class: "form-label" %><%= f.text_area :delivery_notes, class: "form-control", rows: 2 %></div>
+    </div>
+    <ul class="list-group mb-3">
+      <% total = 0 %><% @items.each do |it| %><% subtotal = it.quantity * it.product.price %><% total += subtotal %>
+        <li class="list-group-item d-flex justify-content-between"><div><%= it.product.name %> <span class="text-muted">x<%= it.quantity %></span></div><div>$ <%= subtotal.to_i %></div></li>
+      <% end %>
+    </ul>
+    <div class="d-flex justify-content-between align-items-center"><div class="fw-bold">Total: $ <%= total.to_i %></div><%= f.submit "Confirmar compra", class: "btn btn-dark" %></div>
+  <% end %>
+</div></div>

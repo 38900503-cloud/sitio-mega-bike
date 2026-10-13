@@ -1,0 +1,123 @@
+<div class="card shadow-soft">
+  <div class="card-body p-4 p-md-5">
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-7">
+        <h1 class="h3 fw-bold mb-3">Nosotros</h1>
+
+        <p class="lead text-muted">
+          Somos una bicicleteria familiar formada por un padre y un hijo, unidos por la misma pasion: las bicicletas y el trabajo bien hecho.
+        </p>
+
+        <p>
+          Nuestro proyecto nacio en el taller de casa, entre herramientas, ruedas y largas charlas sobre como mejorar cada detalle. Con el tiempo,
+          esa pasion se convirtio en un espacio donde la experiencia y la energia se complementan para brindar siempre la mejor solucion a cada cliente.
+        </p>
+
+        <p>
+          Creemos que cada bicicleta cuenta una historia, y por eso trabajamos con dedicacion y compromiso en cada reparacion, armado o personalizacion.
+          Nos gusta hacer las cosas al detalle, sin apuros y con la responsabilidad que merece quien confia en nosotros.
+        </p>
+
+        <p>
+          Informamos, asesoramos y acompanamos en cada decision, porque entendemos que elegir o mejorar una bicicleta no es solo una compra,
+          sino una inversion en bienestar y disfrute.
+        </p>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div
+          class="mbk-photo mbk-photo--about shadow-soft"
+          style="--mbk-photo-url: url('<%= (ENV['ABOUT_IMAGE_URL'].presence || '/megabike_taller.png') %>');"
+          role="img"
+          aria-label="MegaBike"
+        ></div>
+        <% unless ENV['ABOUT_IMAGE_URL'].present? || File.exist?(Rails.root.join('public', 'megabike_taller.png')) || File.exist?(Rails.root.join('public', 'megabike_taller.jpg')) %>
+          <div class="alert alert-warning mt-3 mb-0">
+            Falta subir la foto. Guardala como <code>public/megabike_taller.png</code> y subi el cambio a GitHub para que Render la muestre.
+          </div>
+        <% end %>
+        <% if Rails.env.development? %>
+          <div class="text-muted small mt-2">
+            Tip: guarda una foto como <code>public/megabike_taller.jpg</code> (o configura <code>ABOUT_IMAGE_URL</code>).
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2 class="h5 fw-bold mb-3">Ofrecemos</h2>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 bg-light rounded-4 h-100">
+              <div class="fw-bold">Venta de bicicletas</div>
+              <div class="text-muted">Venta de bicicletas predeterminadas listas para salir a rodar.</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-light rounded-4 h-100">
+              <div class="fw-bold">Personalizacion</div>
+              <div class="text-muted">Personalizacion de bicicletas, adaptandolas a tu estilo y necesidades.</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-light rounded-4 h-100">
+              <div class="fw-bold">Servicio tecnico</div>
+              <div class="text-muted">Servicio tecnico y mantenimiento con atencion minuciosa.</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-light rounded-4 h-100">
+              <div class="fw-bold">Repuestos y accesorios</div>
+              <div class="text-muted">Venta de repuestos y accesorios de primeras marcas.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="p-3 p-md-4 rounded-4 bg-light h-100">
+          <div class="fw-bold mb-2">Nuestro compromiso</div>
+          <div class="text-muted">
+            Nuestro compromiso es claro: brindar calidad, confianza y un trato cercano. Porque más que clientes, buscamos construir relaciones duraderas,
+            basadas en el respeto, la honestidad y el amor por este mundo sobre ruedas.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-6">
+        <h2 class="h5 fw-bold mb-2">Donde estamos</h2>
+        <div class="text-muted mb-3">Lavalle 1602</div>
+        <iframe
+          class="w-100 rounded-4 border shadow-soft"
+          height="280"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Lavalle%201602&output=embed"
+        ></iframe>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="p-3 p-md-4 rounded-4 bg-light h-100">
+          <div class="fw-bold mb-2">Consultas</div>
+          <div class="text-muted">
+            Si tenes dudas, escribinos y te respondemos por WhatsApp lo antes posible.
+          </div>
+          <% if support_whatsapp_url.present? %>
+            <div class="mt-3">
+              <a class="btn btn-dark" href="<%= support_whatsapp_url %>" target="_blank" rel="noopener">
+                Hablar por WhatsApp
+              </a>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
