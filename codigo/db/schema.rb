@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_09_24_000300) do
+ActiveRecord::Schema[7.1].define(version: 2026_10_13_000400) do
   create_table "appointments", force: :cascade do |t|
     t.string "full_name", null: false
     t.string "email", null: false
@@ -55,6 +55,15 @@ ActiveRecord::Schema[7.1].define(version: 2026_09_24_000300) do
     t.datetime "updated_at", null: false
     t.integer "user_id"
     t.index ["user_id"], name: "index_custom_quotes_on_user_id"
+  end
+
+  create_table "order_events", force: :cascade do |t|
+    t.integer "order_id", null: false
+    t.string "event_type", null: false
+    t.text "detail"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_events_on_order_id"
   end
 
   create_table "order_items", force: :cascade do |t|
@@ -102,12 +111,24 @@ ActiveRecord::Schema[7.1].define(version: 2026_09_24_000300) do
     t.integer "user_id"
     t.string "movement_type", null: false
     t.integer "quantity", null: false
-    t.string "reason", null: false
+    t.string "reason"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "voucher_type"
+    t.string "voucher_number"
+    t.integer "supplier_id"
     t.index ["movement_type"], name: "index_stock_movements_on_movement_type"
     t.index ["product_id"], name: "index_stock_movements_on_product_id"
+    t.index ["supplier_id"], name: "index_stock_movements_on_supplier_id"
     t.index ["user_id"], name: "index_stock_movements_on_user_id"
+    t.index ["voucher_type"], name: "index_stock_movements_on_voucher_type"
+  end
+
+  create_table "suppliers", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_suppliers_on_name", unique: true
   end
 
   create_table "users", force: :cascade do |t|
@@ -122,11 +143,13 @@ ActiveRecord::Schema[7.1].define(version: 2026_09_24_000300) do
 
   add_foreign_key "appointments", "users"
   add_foreign_key "custom_quotes", "users"
+  add_foreign_key "order_events", "orders"
   add_foreign_key "order_items", "orders"
   add_foreign_key "order_items", "products"
   add_foreign_key "orders", "users"
   add_foreign_key "products", "brands"
   add_foreign_key "products", "categories"
   add_foreign_key "stock_movements", "products"
+  add_foreign_key "stock_movements", "suppliers"
   add_foreign_key "stock_movements", "users"
 end

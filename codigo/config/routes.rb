@@ -26,7 +26,11 @@ Rails.application.routes.draw do
     post :clear
   end
 
-  resources :orders, only: %i[index new create show]
+  resources :orders, only: %i[index new create show] do
+    member do
+      get :invoice
+    end
+  end
 
   resources :appointments, only: %i[new create]
   resources :custom_quotes, only: %i[new create]

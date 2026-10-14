@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class OrdersController < ApplicationController
-  before_action :block_admin_purchases
+  before_action :block_admin_purchases, only: %i[new create]
   before_action :require_login, only: :index
 
   CartItem = Struct.new(:product, :quantity, keyword_init: true)
@@ -40,20 +40,30 @@ class OrdersController < ApplicationController
         raise ActiveRecord::Rollback
       end
 
+      @order.log_event!("creado", "#{@order.order_items.count} producto(s), total $#{@order.total.to_i}")
+
       @order.order_items.each do |order_item|
         StockMovement.create!(
           product: order_item.product,
           movement_type: "egreso",
           quantity: order_item.quantity,
-          reason: "Venta online - Pedido ##{@order.id}"
+          voucher_type: "Venta online",
+          reason: "Pedido ##{@order.id}"
         )
       end
+      @order.log_event!("stock_descontado", @order.order_items.map { |oi| "#{oi.product.name} x#{oi.quantity}" }.join(", "))
+      @order.log_event!("factura_generada", "#{@order.invoice_type} #{@order.invoice_number}")
     end
 
     if @order.persisted?
       session[:cart] = {}
-      MailerDeliveryService.deliver(OrderMailer.order_request(@order))
-      MailerDeliveryService.deliver(OrderMailer.order_confirmation(@order))
+
+      admin_mail_ok = MailerDeliveryService.deliver(OrderMailer.order_request(@order))
+      @order.log_event!("mail_admin", admin_mail_ok ? "Enviado correctamente" : "Fallo el envio")
+
+      client_mail_ok = MailerDeliveryService.deliver(OrderMailer.order_confirmation(@order))
+      @order.log_event!("mail_cliente", client_mail_ok ? "Enviado correctamente" : "Fallo el envio")
+
       redirect_to order_path(@order), notice: "Compra realizada correctamente. Te contactaremos para coordinar pago y entrega."
     else
       @items = cart_items
@@ -62,10 +72,21 @@ class OrdersController < ApplicationController
   end
 
   def show
-    @order = current_user ? current_user.orders.find(params[:id]) : Order.find(params[:id])
+    @order = find_order
+  end
+
+  def invoice
+    @order = find_order
+    render layout: false
   end
 
   private
+
+  def find_order
+    return Order.find(params[:id]) if admin?
+
+    current_user ? current_user.orders.find(params[:id]) : Order.find(params[:id])
+  end
 
   def order_params
     params.require(:order).permit(:customer_name, :customer_email, :customer_phone, :delivery_notes)

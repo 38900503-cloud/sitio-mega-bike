@@ -3,9 +3,14 @@
 class Appointment < ApplicationRecord
   belongs_to :user, optional: true
 
+  PHONE_FORMAT = /\A[\d\s()+-]{6,25}\z/.freeze
+
   validates :full_name, :email, :service_type, :preferred_date, :preferred_time, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :full_name, length: { in: 2..120 }
+  validates :phone, format: { with: PHONE_FORMAT, message: "no es un teléfono válido" }, allow_blank: true
+  validates :notes, length: { maximum: 1000 }, allow_blank: true
+  validates :preferred_time, uniqueness: { scope: :preferred_date, message: "ya está reservado ese día, elegí otro horario" }
   validate :preferred_date_is_valid
 
   validate :preferred_time_is_allowed

@@ -6,6 +6,7 @@
 <div class="card shadow-soft">
   <div class="card-body p-4">
     <div class="text-muted mb-3">Estado: <span class="badge text-bg-secondary"><%= @order.status %></span></div>
+    <div class="text-muted mb-3">Comprobante: <%= @order.invoice_type %> N.º <%= @order.invoice_number %> — <a href="<%= invoice_order_path(@order) %>" target="_blank">Ver factura</a></div>
 
     <ul class="list-group mb-3">
       <% @order.order_items.each do |it| %>

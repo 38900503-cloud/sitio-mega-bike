@@ -1,7 +1,12 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="h3 fw-bold">Detalle de compra #<%= @order.id %></h1>
-  <a class="btn btn-outline-dark" href="<%= admin_orders_path %>">Volver a compras</a>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-dark" href="<%= invoice_order_path(@order) %>" target="_blank">Ver factura</a>
+    <a class="btn btn-outline-dark" href="<%= admin_orders_path %>">Volver a compras</a>
+  </div>
 </div>
+
+<div class="text-muted mb-3"><%= @order.invoice_type %> N.º <%= @order.invoice_number %></div>
 
 <div class="card shadow-soft mb-4">
   <div class="card-body p-4">
@@ -22,7 +27,9 @@
   <div class="card-body p-4">
     <h2 class="h5 fw-bold mb-3">Estado</h2>
     <%= form_with model: @order, url: admin_order_path(@order), method: :patch, local: true, class: "d-flex flex-wrap align-items-center gap-2" do |f| %>
-      <%= f.select :status, [["Pendiente", "pending"], ["Confirmado", "confirmed"], ["Cancelado", "cancelled"]], {}, class: "form-select", style: "max-width: 220px;" %>
+      <% status_options = [["Pendiente", "pending"], ["Confirmado", "confirmed"], ["Cancelado", "cancelled"]] %>
+      <% status_options = status_options.reject { |_, value| value == "pending" } if @order.status == "confirmed" %>
+      <%= f.select :status, status_options, {}, class: "form-select", style: "max-width: 220px;" %>
       <%= f.submit "Actualizar estado", class: "btn btn-dark" %>
     <% end %>
   </div>
@@ -45,6 +52,26 @@
           <% end %>
         </tbody>
         <tfoot><tr><th colspan="3" class="text-end">Total</th><th class="text-end">$ <%= @order.total.to_i %></th></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-soft mt-4">
+  <div class="card-body p-4">
+    <h2 class="h5 fw-bold mb-3">Registro del proceso</h2>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Fecha</th><th>Evento</th><th>Detalle</th></tr></thead>
+        <tbody>
+          <% @order.order_events.order(:created_at).each do |ev| %>
+            <tr>
+              <td class="text-muted"><%= ev.created_at.strftime("%d/%m/%Y %H:%M:%S") %></td>
+              <td><%= ev.label %></td>
+              <td class="text-muted"><%= ev.detail %></td>
+            </tr>
+          <% end %>
+        </tbody>
       </table>
     </div>
   </div>

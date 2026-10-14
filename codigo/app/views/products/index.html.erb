@@ -96,7 +96,7 @@
 
             <div class="card-footer bg-white border-0 pb-3">
               <div class="d-grid gap-2">
-                <a class="btn btn-dark" href="/products/<%= p.id %>">Ver detalle</a>
+                <a class="btn btn-dark" href="<%= product_path(p, request.query_parameters) %>">Ver detalle</a>
                 <% unless admin? %>
                   <%= form_with url: add_item_cart_path, method: :post, local: true do |f| %>
                     <%= hidden_field_tag :product_id, p.id %>

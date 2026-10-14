@@ -19,9 +19,32 @@
       </div>
 
       <div class="mb-3">
-        <%= f.label :reason, "Justificación", class: "form-label" %>
-        <%= f.text_field :reason, class: "form-control", placeholder: "Ej: Factura proveedor N.º 0001-00023456, Venta mostrador, Ajuste por rotura..." %>
-        <div class="form-text">Por ejemplo, cuando entra una bicicleta nueva, la justificación es la factura del proveedor.</div>
+        <%= f.label :voucher_type, "Tipo de comprobante", class: "form-label" %>
+        <%= f.select :voucher_type,
+              (StockMovement::VOUCHER_TYPES - ["Venta online"]).map { |t| [t, t] },
+              { include_blank: "Elegir..." }, class: "form-select" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :voucher_number, "Número de comprobante", class: "form-label" %>
+        <%= f.text_field :voucher_number, class: "form-control", placeholder: "0001-00012345" %>
+        <div class="form-text">Obligatorio para facturas y notas de crédito/débito, con el formato punto de venta - número (0001-00012345).</div>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :supplier_name, "Proveedor", class: "form-label" %>
+        <%= f.text_field :supplier_name, class: "form-control", list: "suppliers-datalist", placeholder: "Ej: Bike Import SA", autocomplete: "off" %>
+        <datalist id="suppliers-datalist">
+          <% @supplier_names.each do |name| %>
+            <option value="<%= name %>"></option>
+          <% end %>
+        </datalist>
+        <div class="form-text">Obligatorio para ingresos (salvo ajuste manual) y para devoluciones a proveedor (nota de crédito/débito como egreso). Si ya cargaste ese proveedor antes, te lo sugiere al tipear.</div>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :reason, "Detalle (opcional)", class: "form-label" %>
+        <%= f.text_field :reason, class: "form-control", placeholder: "Ej: ajuste por rotura, devolución de cliente..." %>
       </div>
 
       <%= f.submit "Registrar movimiento", class: "btn btn-dark" %>

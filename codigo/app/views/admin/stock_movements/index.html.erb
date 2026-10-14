@@ -22,7 +22,9 @@
               <th>Fecha</th>
               <th>Tipo</th>
               <th class="text-end">Cantidad</th>
-              <th>Justificación</th>
+              <th>Comprobante</th>
+              <th>Proveedor</th>
+              <th>Detalle</th>
               <th>Registrado por</th>
             </tr>
           </thead>
@@ -32,7 +34,9 @@
                 <td><%= m.created_at.strftime("%d/%m/%Y %H:%M") %></td>
                 <td><span class="badge text-bg-<%= m.movement_type == "ingreso" ? "success" : "danger" %>"><%= m.movement_type %></span></td>
                 <td class="text-end"><%= m.quantity %></td>
-                <td><%= m.reason %></td>
+                <td><%= m.voucher_type %><%= " #{m.voucher_number}" if m.voucher_number.present? %></td>
+                <td class="text-muted"><%= m.supplier&.name %></td>
+                <td class="text-muted"><%= m.reason %></td>
                 <td class="text-muted"><%= m.user&.name || "Sistema (venta online)" %></td>
               </tr>
             <% end %>

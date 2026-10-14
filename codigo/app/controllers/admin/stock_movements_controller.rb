@@ -6,11 +6,12 @@ module Admin
     before_action :set_product
 
     def index
-      @movements = @product.stock_movements.includes(:user).order(created_at: :desc)
+      @movements = @product.stock_movements.includes(:user, :supplier).order(created_at: :desc)
     end
 
     def new
       @movement = @product.stock_movements.new(movement_type: "ingreso")
+      @supplier_names = Supplier.order(:name).pluck(:name)
     end
 
     def create
@@ -20,6 +21,7 @@ module Admin
       if @movement.save
         redirect_to admin_product_stock_movements_path(@product), notice: "Movimiento registrado. Stock actual: #{@product.reload.stock}."
       else
+        @supplier_names = Supplier.order(:name).pluck(:name)
         render :new, status: :unprocessable_entity
       end
     end
@@ -31,7 +33,7 @@ module Admin
     end
 
     def movement_params
-      params.require(:stock_movement).permit(:movement_type, :quantity, :reason)
+      params.require(:stock_movement).permit(:movement_type, :quantity, :voucher_type, :voucher_number, :reason, :supplier_name)
     end
   end
 end

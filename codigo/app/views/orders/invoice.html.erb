@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Factura - Pedido #<%= @order.id %></title>
+  <style>
+    body { font-family: "Courier New", monospace; color: #111; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    .box { border: 2px solid #111; padding: 1rem 1.5rem; }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 1rem; margin-bottom: 1rem; }
+    .head h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
+    .head .meta { text-align: right; font-size: 0.85rem; }
+    .tipo { display: inline-block; border: 2px solid #111; font-size: 1.6rem; font-weight: bold; padding: 0.1rem 0.6rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #999; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #eee; }
+    .text-end { text-align: right; }
+    .total-row td { font-weight: bold; border-top: 2px solid #111; }
+    .footer-note { margin-top: 1.5rem; font-size: 0.75rem; color: #555; border-top: 1px dashed #999; padding-top: 0.75rem; }
+    .no-print { margin-top: 1rem; }
+    @media print { .no-print { display: none; } body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="head">
+      <div>
+        <h1>MEGA BIKE</h1>
+        <div>Lavalle 1602</div>
+        <div>CUIT: 20-12345678-9 (Monotributo)</div>
+      </div>
+      <div class="meta">
+        <div class="tipo">C</div>
+        <div><strong><%= @order.invoice_type %></strong></div>
+        <div>N.º <%= @order.invoice_number %></div>
+        <div>Fecha: <%= @order.created_at.strftime("%d/%m/%Y") %></div>
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <strong>Cliente:</strong> <%= @order.customer_display_name %><br>
+      <strong>Email:</strong> <%= @order.customer_display_email %><br>
+      <strong>Teléfono:</strong> <%= @order.customer_phone.presence || "No informado" %><br>
+      <strong>Condición frente al IVA:</strong> Consumidor Final
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Producto</th><th class="text-end">Cantidad</th><th class="text-end">Precio unit.</th><th class="text-end">Subtotal</th></tr>
+      </thead>
+      <tbody>
+        <% @order.order_items.each do |item| %>
+          <tr>
+            <td><%= item.product.name %></td>
+            <td class="text-end"><%= item.quantity %></td>
+            <td class="text-end">$ <%= item.unit_price.to_i %></td>
+            <td class="text-end">$ <%= (item.quantity * item.unit_price).to_i %></td>
+          </tr>
+        <% end %>
+        <tr class="total-row">
+          <td colspan="3" class="text-end">TOTAL</td>
+          <td class="text-end">$ <%= @order.total.to_i %></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer-note">
+      Documento generado por el sistema interno de Mega Bike a partir del Pedido #<%= @order.id %>.
+      No tiene validez como comprobante fiscal (no está emitido a través de AFIP).
+    </div>
+  </div>
+
+  <div class="no-print">
+    <button onclick="window.print()">Imprimir</button>
+    <a href="<%= admin? ? admin_order_path(@order) : order_path(@order) %>">Volver al pedido</a>
+  </div>
+</body>
+</html>

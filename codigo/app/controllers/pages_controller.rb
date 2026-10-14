@@ -27,8 +27,8 @@ class PagesController < ApplicationController
     email = params[:email].to_s.strip
     message = params[:message].to_s.strip
 
-    if name.blank? || email.blank? || message.blank? || !email.match?(URI::MailTo::EMAIL_REGEXP)
-      flash.now[:alert] = "Completa nombre, un email valido y tu mensaje."
+    if name.length < 2 || name.length > 120 || !email.match?(URI::MailTo::EMAIL_REGEXP) || message.length < 5 || message.length > 2000
+      flash.now[:alert] = "Completa un nombre valido, un email valido y un mensaje de entre 5 y 2000 caracteres."
       render :contact, status: :unprocessable_entity
       return
     end

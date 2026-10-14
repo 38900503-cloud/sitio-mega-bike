@@ -28,7 +28,20 @@ es:
       appointment:
         preferred_date: "Fecha preferida"
         preferred_time: "Horario preferido"
+        phone: "Teléfono"
+        notes: "Notas"
+      order:
+        customer_phone: "Teléfono"
+        delivery_notes: "Notas de entrega"
       stock_movement:
         quantity: "Cantidad"
-        reason: "Justificación"
+        reason: "Detalle"
         movement_type: "Tipo de movimiento"
+        voucher_type: "Tipo de comprobante"
+        voucher_number: "Número de comprobante"
+        supplier: "Proveedor"
+      custom_quote:
+        brakes: "Frenos"
+        gears: "Cambios"
+        phone: "Teléfono"
+        color: "Color"

@@ -10,7 +10,9 @@ module Admin
     def show; end
 
     def update
+      estado_anterior = @order.status
       if @order.update(status_params)
+        @order.log_event!("estado_cambiado", "De #{estado_anterior} a #{@order.status}") if @order.status != estado_anterior
         redirect_to admin_order_path(@order), notice: "Estado actualizado."
       else
         redirect_to admin_order_path(@order), alert: @order.errors.full_messages.to_sentence
