@@ -25,6 +25,12 @@ class OwnerMailer < ApplicationMailer
     mail(to: @custom_quote.email, subject: "Recibimos tu pedido - Mega Bike")
   end
 
+  def product_out_of_stock(product)
+    @product = product
+    recipients = ADMIN_EMAILS.split(/,\s*/).reject(&:blank?)
+    mail(to: recipients, subject: "Sin stock: #{@product.name} - Mega Bike")
+  end
+
   def contact_message(name, email, message)
     @sender_name = name
     @sender_email = email

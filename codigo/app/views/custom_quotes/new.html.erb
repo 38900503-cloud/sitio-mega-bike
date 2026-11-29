@@ -26,11 +26,11 @@
         </div>
         <div class="col-md-6">
           <%= f.label :bike_type, "Tipo de bici", class: "form-label" %>
-          <%= f.select :bike_type, ["Urbana", "MTB", "Ruta", "Plegable", "Electrica"], {}, class: "form-select" %>
+          <%= f.select :bike_type, CustomQuote::BIKE_TYPES, {}, class: "form-select" %>
         </div>
         <div class="col-md-4">
           <%= f.label :frame_size, "Talle de cuadro", class: "form-label" %>
-          <%= f.select :frame_size, ["S", "M", "L", "XL"], { include_blank: "No se" }, class: "form-select" %>
+          <%= f.select :frame_size, CustomQuote::FRAME_SIZES, { include_blank: "No se" }, class: "form-select" %>
         </div>
         <div class="col-md-4">
           <%= f.label :color, "Color", class: "form-label" %>
@@ -38,15 +38,15 @@
         </div>
         <div class="col-md-4">
           <%= f.label :brakes, "Frenos", class: "form-label" %>
-          <%= f.select :brakes, ["V-Brake", "Disco mecanico", "Disco hidraulico"], { include_blank: "Indistinto" }, class: "form-select" %>
+          <%= f.select :brakes, CustomQuote::BRAKES_OPTIONS, { include_blank: "Indistinto" }, class: "form-select" %>
         </div>
         <div class="col-md-6">
           <%= f.label :gears, "Cambios", class: "form-label" %>
-          <%= f.select :gears, ["Sin cambios", "1x", "2x", "3x"], { include_blank: "Indistinto" }, class: "form-select" %>
+          <%= f.select :gears, CustomQuote::GEARS_OPTIONS, { include_blank: "Indistinto" }, class: "form-select" %>
         </div>
         <div class="col-md-6">
           <%= f.label :budget_range, "Rango de presupuesto", class: "form-label" %>
-          <%= f.select :budget_range, ["Economico", "Intermedio", "Premium"], {}, class: "form-select" %>
+          <%= f.select :budget_range, CustomQuote::BUDGET_RANGES, {}, class: "form-select" %>
         </div>
         <div class="col-12">
           <%= f.label :extra_notes, "Detalles extra (opcional)", class: "form-label" %>

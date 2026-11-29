@@ -30,12 +30,12 @@
 
           <div class="mt-2">
             <label class="form-label small">Marca</label>
-            <%= select_tag :brand, options_for_select([["", ""]] + @brands.map { |b| [b.name, b.id] }, params[:brand].to_s), class: "form-select" %>
+            <%= select_tag :brand, options_for_select(@brands.map { |b| [b.name, b.id] }, params[:brand].to_s), class: "form-select" %>
           </div>
 
           <div class="mt-2">
             <label class="form-label small">Categoria / Componente</label>
-            <%= select_tag :category, options_for_select([["", ""]] + @categories.map { |c| [c.name, c.id] }, params[:category].to_s), class: "form-select" %>
+            <%= select_tag :category, options_for_select(@categories.map { |c| [c.name, c.id] }, params[:category].to_s), class: "form-select" %>
           </div>
 
           <div class="mt-2">
@@ -97,11 +97,15 @@
             <div class="card-footer bg-white border-0 pb-3">
               <div class="d-grid gap-2">
                 <a class="btn btn-dark" href="<%= product_path(p, request.query_parameters) %>">Ver detalle</a>
-                <% unless admin? %>
-                  <%= form_with url: add_item_cart_path, method: :post, local: true do |f| %>
-                    <%= hidden_field_tag :product_id, p.id %>
-                    <%= hidden_field_tag :quantity, 1 %>
-                    <%= f.submit "Agregar al carrito", class: "btn btn-outline-dark" %>
+                <% if !admin? && p.stock.to_i > 0 %>
+                  <% if cart_quantity_for(p.id) >= p.stock.to_i %>
+                    <button type="button" class="btn btn-outline-dark" disabled>Ya agregaste todo el stock</button>
+                  <% else %>
+                    <%= form_with url: add_item_cart_path, method: :post, local: true, html: { class: "mbk-add-to-cart-form" } do |f| %>
+                      <%= hidden_field_tag :product_id, p.id %>
+                      <%= hidden_field_tag :quantity, 1 %>
+                      <%= f.submit "Agregar al carrito", class: "btn btn-outline-dark" %>
+                    <% end %>
                   <% end %>
                 <% end %>
               </div>

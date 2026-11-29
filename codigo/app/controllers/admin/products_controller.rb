@@ -7,7 +7,9 @@ module Admin
     before_action :load_taxonomy, only: %i[index new edit create update]
 
     def index
-      @products = Product.includes(:brand, :category).order(created_at: :desc)
+      # Los productos sin stock van primero, para que salten a la vista.
+      @products = Product.includes(:brand, :category)
+                          .order(Arel.sql("CASE WHEN stock = 0 THEN 0 ELSE 1 END"), created_at: :desc)
     end
 
     def show; end

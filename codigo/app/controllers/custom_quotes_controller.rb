@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class CustomQuotesController < ApplicationController
+  before_action :block_admin_actions, only: :create
+
   def new
     @custom_quote = CustomQuote.new
   end

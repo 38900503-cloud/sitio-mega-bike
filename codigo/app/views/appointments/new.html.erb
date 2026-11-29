@@ -46,7 +46,7 @@
 
         <div class="col-md-6">
           <%= f.label :service_type, "Tipo de mantenimiento", class: "form-label" %>
-          <%= f.select :service_type, ["Service basico", "Frenos", "Cambios", "Ruedas", "Armado", "Otro"], {}, class: "form-select" %>
+          <%= f.select :service_type, Appointment::SERVICE_TYPES, {}, class: "form-select" %>
         </div>
 
         <div class="col-md-6">

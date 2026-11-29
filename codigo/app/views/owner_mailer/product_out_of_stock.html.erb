@@ -1,0 +1,9 @@
+<h1 style="margin:0 0 8px;font-size:24px;color:#17212b;">⚠️ Un producto se quedó sin stock</h1>
+<p style="margin:0 0 24px;color:#68737d;">Dejó de estar disponible para la venta hasta que cargues un nuevo ingreso.</p>
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr><td style="padding:10px 0;border-bottom:1px solid #edf0f2;color:#68737d;width:38%;">Producto</td><td style="padding:10px 0;border-bottom:1px solid #edf0f2;font-weight:600;"><%= @product.name %></td></tr>
+  <tr><td style="padding:10px 0;border-bottom:1px solid #edf0f2;color:#68737d;">Marca</td><td style="padding:10px 0;border-bottom:1px solid #edf0f2;"><%= @product.brand.name %></td></tr>
+  <tr><td style="padding:10px 0;border-bottom:1px solid #edf0f2;color:#68737d;">Categoría</td><td style="padding:10px 0;border-bottom:1px solid #edf0f2;"><%= @product.category.name %></td></tr>
+  <tr><td style="padding:10px 0;color:#68737d;">Stock actual</td><td style="padding:10px 0;font-weight:700;color:#c0392b;">0</td></tr>
+</table>
+<div style="margin-top:22px;padding:16px;background:#f6f8f9;border-radius:8px;">Para volver a venderlo, cargá un ingreso de stock desde el panel admin.</div>

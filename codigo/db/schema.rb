@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_13_000400) do
+ActiveRecord::Schema[7.1].define(version: 2026_10_14_000200) do
   create_table "appointments", force: :cascade do |t|
     t.string "full_name", null: false
     t.string "email", null: false
@@ -138,6 +138,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_13_000400) do
     t.integer "role", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "confirmed_at"
+    t.text "cart_data"
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 

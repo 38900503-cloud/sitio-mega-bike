@@ -1,0 +1,11 @@
+<p>Hola <%= @user.name %>,</p>
+
+<p>Gracias por crear tu cuenta en <strong>Mega Bike</strong>. Para confirmar que este email es tuyo y poder ingresar, hacé click en este link:</p>
+
+<p>
+  <a href="<%= @confirm_url %>"><%= @confirm_url %></a>
+</p>
+
+<p>Este link vence en 24 horas.</p>
+
+<p>Si vos no creaste esta cuenta, podés ignorar este mensaje.</p>

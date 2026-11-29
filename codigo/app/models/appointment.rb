@@ -5,9 +5,12 @@ class Appointment < ApplicationRecord
 
   PHONE_FORMAT = /\A[\d\s()+-]{6,25}\z/.freeze
 
+  SERVICE_TYPES = ["Service basico", "Frenos", "Cambios", "Ruedas", "Armado", "Otro"].freeze
+
   validates :full_name, :email, :service_type, :preferred_date, :preferred_time, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :full_name, length: { in: 2..120 }
+  validates :service_type, inclusion: { in: SERVICE_TYPES }
   validates :phone, format: { with: PHONE_FORMAT, message: "no es un teléfono válido" }, allow_blank: true
   validates :notes, length: { maximum: 1000 }, allow_blank: true
   validates :preferred_time, uniqueness: { scope: :preferred_date, message: "ya está reservado ese día, elegí otro horario" }

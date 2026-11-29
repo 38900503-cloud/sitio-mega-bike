@@ -2,7 +2,9 @@
 
 <p>
   <strong>Pedido:</strong> #<%= @order.id %><br />
-  <strong>Cliente:</strong> <%= @order.customer_display_name %> (<%= @order.customer_display_email %>)<br />
+  <strong>Cliente:</strong> <%= @order.customer_display_name %><br />
+  <strong>Email:</strong> <%= @order.customer_display_email %><br />
+  <strong>Teléfono:</strong> <%= @order.customer_phone.presence || "No informado" %><br />
   <strong>Estado:</strong> <%= @order.status %><br />
   <strong>Fecha:</strong> <%= @order.created_at.strftime("%Y-%m-%d %H:%M") %>
 </p>

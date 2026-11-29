@@ -29,6 +29,7 @@ Rails.application.routes.draw do
   resources :orders, only: %i[index new create show] do
     member do
       get :invoice
+      patch :cancel
     end
   end
 
@@ -48,6 +49,8 @@ Rails.application.routes.draw do
 
   get "/registro", to: "registrations#new"
   post "/registro", to: "registrations#create"
+
+  get "/confirmar/:token", to: "confirmations#show", as: :confirm_email
 
   namespace :admin do
     root to: "dashboard#index"

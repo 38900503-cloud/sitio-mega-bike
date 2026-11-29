@@ -1,0 +1,26 @@
+<h2>Cancelaste tu pedido</h2>
+
+<p>Hola <%= @order.customer_display_name %>, te confirmamos que cancelaste tu pedido en <strong>Mega Bike</strong>.</p>
+
+<p>
+  <strong>Pedido:</strong> #<%= @order.id %><br />
+  <strong><%= @order.invoice_type %>:</strong> N.º <%= @order.invoice_number %><br />
+  <strong>Estado:</strong> Cancelado<br />
+  <strong>Fecha de cancelación:</strong> <%= Time.current.strftime("%Y-%m-%d %H:%M") %>
+</p>
+
+<h3>Productos del pedido cancelado</h3>
+<ul>
+  <% total = 0 %>
+  <% @order.order_items.includes(:product).each do |it| %>
+    <% subtotal = it.quantity.to_i * it.unit_price.to_f %>
+    <% total += subtotal %>
+    <li>
+      <%= it.quantity %> x <%= it.product.name %> - $ <%= subtotal.to_i %>
+    </li>
+  <% end %>
+</ul>
+
+<p><strong>Total:</strong> $ <%= total.to_i %></p>
+
+<p>Si fue un error o querés volver a comprar, podés hacer un nuevo pedido desde el catálogo.</p>

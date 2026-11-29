@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class AppointmentsController < ApplicationController
+  before_action :block_admin_actions, only: :create
+
   def new
     @appointment = Appointment.new
   end

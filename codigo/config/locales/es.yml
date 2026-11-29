@@ -8,8 +8,13 @@ es:
       blank: "no puede estar en blanco"
       invalid: "no es válido"
       too_short: "es demasiado corto (mínimo %{count} caracteres)"
+      too_long: "es demasiado largo (máximo %{count} caracteres)"
       confirmation: "no coincide"
       required: "no puede estar en blanco"
+      inclusion: "no es una opción válida"
+      greater_than: "tiene que ser mayor que %{count}"
+      greater_than_or_equal_to: "tiene que ser mayor o igual a %{count}"
+      not_a_number: "no es un número"
 
   activerecord:
     errors:
@@ -18,8 +23,13 @@ es:
         blank: "no puede estar en blanco"
         invalid: "no es válido"
         too_short: "es demasiado corto (mínimo %{count} caracteres)"
+        too_long: "es demasiado largo (máximo %{count} caracteres)"
         confirmation: "no coincide"
         required: "no puede estar en blanco"
+        inclusion: "no es una opción válida"
+        greater_than: "tiene que ser mayor que %{count}"
+        greater_than_or_equal_to: "tiene que ser mayor o igual a %{count}"
+        not_a_number: "no es un número"
 
     attributes:
       product:
@@ -30,6 +40,7 @@ es:
         preferred_time: "Horario preferido"
         phone: "Teléfono"
         notes: "Notas"
+        service_type: "Tipo de mantenimiento"
       order:
         customer_phone: "Teléfono"
         delivery_notes: "Notas de entrega"
@@ -45,3 +56,6 @@ es:
         gears: "Cambios"
         phone: "Teléfono"
         color: "Color"
+        bike_type: "Tipo de bici"
+        frame_size: "Talle de cuadro"
+        budget_range: "Rango de presupuesto"

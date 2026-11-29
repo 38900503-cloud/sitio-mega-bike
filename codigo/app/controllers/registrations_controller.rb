@@ -10,8 +10,9 @@ class RegistrationsController < ApplicationController
     @user.role = :customer
 
     if @user.save
-      session[:user_id] = @user.id
-      redirect_to root_path, notice: "Cuenta creada correctamente."
+      token = @user.signed_id(purpose: :email_confirmation, expires_in: 24.hours)
+      MailerDeliveryService.deliver(UserMailer.confirmation_email(@user, token))
+      redirect_to login_path, notice: "Cuenta creada. Te mandamos un mail para confirmarla antes de poder ingresar."
     else
       render :new, status: :unprocessable_entity
     end

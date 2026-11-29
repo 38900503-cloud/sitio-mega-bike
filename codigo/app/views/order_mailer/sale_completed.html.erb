@@ -1,0 +1,26 @@
+<h2>Tu compra ya fue entregada</h2>
+
+<p>Hola <%= @order.customer_display_name %>, te confirmamos que la venta de tu pedido en <strong>Mega Bike</strong> ya se realizó: retiraste los productos correctamente.</p>
+
+<p>
+  <strong>Pedido:</strong> #<%= @order.id %><br />
+  <strong><%= @order.invoice_type %>:</strong> N.º <%= @order.invoice_number %><br />
+  <strong>Estado:</strong> Confirmado<br />
+  <strong>Fecha de entrega:</strong> <%= Time.current.strftime("%Y-%m-%d %H:%M") %>
+</p>
+
+<h3>Resumen de tu compra</h3>
+<ul>
+  <% total = 0 %>
+  <% @order.order_items.includes(:product).each do |it| %>
+    <% subtotal = it.quantity.to_i * it.unit_price.to_f %>
+    <% total += subtotal %>
+    <li>
+      <%= it.quantity %> x <%= it.product.name %> - $ <%= subtotal.to_i %>
+    </li>
+  <% end %>
+</ul>
+
+<p><strong>Total pagado:</strong> $ <%= total.to_i %></p>
+
+<p>¡Gracias por elegir Mega Bike! Cualquier consulta sobre tu bicicleta, estamos para ayudarte.</p>

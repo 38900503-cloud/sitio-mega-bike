@@ -43,6 +43,24 @@ class Order < ApplicationRecord
     order_events.create!(event_type: event_type, detail: detail)
   end
 
+  def cancelar_y_reponer_stock!(motivo)
+    estado_anterior = status
+    transaction do
+      update!(status: "cancelled")
+      order_items.each do |order_item|
+        StockMovement.create!(
+          product: order_item.product,
+          movement_type: "ingreso",
+          quantity: order_item.quantity,
+          voucher_type: "Ajuste manual",
+          reason: "Cancelación de pedido ##{id} (#{motivo})"
+        )
+      end
+      log_event!("stock_restituido", order_items.map { |oi| "#{oi.product.name} x#{oi.quantity}" }.join(", "))
+      log_event!("estado_cambiado", "De #{estado_anterior} a cancelled")
+    end
+  end
+
   private
 
   def no_retroceder_a_pendiente

@@ -56,6 +56,9 @@ class StockMovement < ApplicationRecord
 
   def apply_to_stock
     delta = movement_type == "ingreso" ? quantity : -quantity
-    product.increment!(:stock, delta)
+    # update! (no increment!) a propósito: increment! actualiza la base
+    # directo y se salta los callbacks del modelo, incluido el aviso de
+    # "se quedó sin stock".
+    product.update!(stock: product.stock + delta)
   end
 end

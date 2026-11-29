@@ -2,7 +2,7 @@
 
 class OrdersController < ApplicationController
   before_action :block_admin_purchases, only: %i[new create]
-  before_action :require_login, only: :index
+  before_action :require_login, only: %i[index cancel]
 
   CartItem = Struct.new(:product, :quantity, keyword_init: true)
 
@@ -40,8 +40,6 @@ class OrdersController < ApplicationController
         raise ActiveRecord::Rollback
       end
 
-      @order.log_event!("creado", "#{@order.order_items.count} producto(s), total $#{@order.total.to_i}")
-
       @order.order_items.each do |order_item|
         StockMovement.create!(
           product: order_item.product,
@@ -51,12 +49,15 @@ class OrdersController < ApplicationController
           reason: "Pedido ##{@order.id}"
         )
       end
+
+      @order.log_event!("creado", "#{@order.order_items.count} producto(s), total $#{@order.total.to_i}")
       @order.log_event!("stock_descontado", @order.order_items.map { |oi| "#{oi.product.name} x#{oi.quantity}" }.join(", "))
       @order.log_event!("factura_generada", "#{@order.invoice_type} #{@order.invoice_number}")
     end
 
     if @order.persisted?
       session[:cart] = {}
+      persist_cart_to_user!
 
       admin_mail_ok = MailerDeliveryService.deliver(OrderMailer.order_request(@order))
       @order.log_event!("mail_admin", admin_mail_ok ? "Enviado correctamente" : "Fallo el envio")
@@ -78,6 +79,25 @@ class OrdersController < ApplicationController
   def invoice
     @order = find_order
     render layout: false
+  end
+
+  def cancel
+    @order = current_user.orders.find(params[:id])
+
+    unless @order.status == "pending"
+      redirect_to order_path(@order), alert: "Solo se puede cancelar un pedido mientras esta pendiente."
+      return
+    end
+
+    @order.cancelar_y_reponer_stock!("cancelado por el cliente")
+
+    cliente_mail_ok = MailerDeliveryService.deliver(OrderMailer.order_cancelled_customer(@order))
+    @order.log_event!("mail_cliente", "Cancelación: #{cliente_mail_ok ? "enviado correctamente" : "fallo el envio"}")
+
+    admin_mail_ok = MailerDeliveryService.deliver(OrderMailer.order_cancelled_admin(@order))
+    @order.log_event!("mail_admin", "Cancelación: #{admin_mail_ok ? "enviado correctamente" : "fallo el envio"}")
+
+    redirect_to order_path(@order), notice: "Tu pedido fue cancelado."
   end
 
   private

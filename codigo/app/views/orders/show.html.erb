@@ -23,12 +23,18 @@
     <% digits = phone.to_s.gsub(/[^\d]/, "") %>
     <% msg = "Hola! Soy #{current_user&.name}. Hice la compra ##{@order.id} en Mega Bike y quiero coordinar el pago y el retiro/entrega." %>
     <% wa_url = digits.present? ? "https://wa.me/#{digits}?text=#{ERB::Util.url_encode(msg)}" : nil %>
-    <% if wa_url.present? %>
-      <div class="mt-3">
+    <div class="mt-3 d-flex gap-2">
+      <% if wa_url.present? %>
         <a class="btn btn-outline-dark" href="<%= wa_url %>" target="_blank" rel="noopener">
           <i class="fa-brands fa-whatsapp"></i> Coordinar por WhatsApp
         </a>
-      </div>
-    <% end %>
+      <% end %>
+
+      <% if current_user.present? && !admin? && @order.user_id == current_user.id && @order.status == "pending" %>
+        <%= button_to "Cancelar pedido", cancel_order_path(@order), method: :patch,
+              class: "btn btn-outline-danger",
+              form: { onsubmit: "return confirm('¿Seguro que querés cancelar este pedido?')" } %>
+      <% end %>
+    </div>
   </div>
 </div>
