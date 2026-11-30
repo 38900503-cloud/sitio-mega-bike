@@ -6,6 +6,7 @@ User.find_or_create_by!(email: "admin@megabike.com") do |u|
   u.password = "admin12345"
   u.password_confirmation = "admin12345"
   u.role = :admin
+  u.confirmed_at = Time.current
 end
 
 User.find_or_create_by!(email: "cliente@megabike.com") do |u|
@@ -13,7 +14,11 @@ User.find_or_create_by!(email: "cliente@megabike.com") do |u|
   u.password = "cliente12345"
   u.password_confirmation = "cliente12345"
   u.role = :customer
+  u.confirmed_at = Time.current
 end
+
+# Las cuentas de prueba quedan confirmadas aunque ya existieran sin confirmar
+User.where(email: ["admin@megabike.com", "cliente@megabike.com"], confirmed_at: nil).update_all(confirmed_at: Time.current)
 
 # Limpieza de duplicados del catálogo anterior (nombres viejos sin marca/categoría,
 # reemplazados por versiones más específicas en la lista de abajo).
