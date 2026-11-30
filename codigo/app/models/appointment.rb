@@ -13,7 +13,32 @@ class Appointment < ApplicationRecord
   validates :service_type, inclusion: { in: SERVICE_TYPES }
   validates :phone, format: { with: PHONE_FORMAT, message: "no es un teléfono válido" }, allow_blank: true
   validates :notes, length: { maximum: 1000 }, allow_blank: true
-  validates :preferred_time, uniqueness: { scope: :preferred_date, message: "ya está reservado ese día, elegí otro horario" }
+  # Un turno cancelado libera el horario para otro cliente.
+  validates :preferred_time, uniqueness: { scope: :preferred_date, conditions: -> { where(cancelled_at: nil) },
+                                           message: "ya está reservado ese día, elegí otro horario" }
+
+  scope :activos, -> { where(cancelled_at: nil) }
+
+  def cancelado?
+    cancelled_at.present?
+  end
+
+  # Se puede cancelar mientras no esté cancelado y el horario todavía no haya pasado.
+  def cancelable?
+    return false if cancelado?
+    return false if preferred_date.blank? || preferred_time.blank?
+
+    hour, minute = preferred_time.to_s.split(":").map(&:to_i)
+    Time.zone.local(preferred_date.year, preferred_date.month, preferred_date.day, hour, minute) > Time.zone.now
+  end
+
+  def cancelar!(por)
+    update_columns(cancelled_at: Time.current, cancelled_by: por, updated_at: Time.current)
+  end
+
+  def estado
+    cancelado? ? "Cancelado" : (cancelable? ? "Activo" : "Realizado")
+  end
   validate :preferred_date_is_valid
 
   validate :preferred_time_is_allowed

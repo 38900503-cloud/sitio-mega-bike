@@ -1,6 +1,12 @@
+<% if @por_el_taller %>
+<h2>Tu pedido fue anulado</h2>
+
+<p>Hola <%= @order.customer_display_name %>, te avisamos que <strong>Mega Bike</strong> anuló tu pedido. Si tenés dudas, escribinos por WhatsApp o desde la página de contacto.</p>
+<% else %>
 <h2>Cancelaste tu pedido</h2>
 
 <p>Hola <%= @order.customer_display_name %>, te confirmamos que cancelaste tu pedido en <strong>Mega Bike</strong>.</p>
+<% end %>
 
 <p>
   <strong>Pedido:</strong> #<%= @order.id %><br />

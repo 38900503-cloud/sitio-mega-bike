@@ -1,0 +1,9 @@
+<h1 style="margin:0 0 8px;font-size:24px;color:#17212b;">Turno cancelado por el cliente</h1>
+<p style="margin:0 0 24px;color:#68737d;"><strong><%= @appointment.full_name %></strong> canceló su turno. El horario quedó libre.</p>
+<div style="padding:20px;background:#f6f8f9;border-radius:8px;">
+  <div style="font-size:17px;font-weight:600;margin-bottom:12px;"><%= @appointment.service_type %></div>
+  <div style="margin-bottom:5px;"><strong>Fecha:</strong> <%= @appointment.preferred_date.strftime("%d/%m/%Y") %></div>
+  <div style="margin-bottom:5px;"><strong>Horario:</strong> <%= @appointment.preferred_time %></div>
+  <div style="margin-bottom:5px;"><strong>Email:</strong> <%= @appointment.email %></div>
+  <div><strong>Telefono:</strong> <%= @appointment.phone.presence || "No informado" %></div>
+</div>

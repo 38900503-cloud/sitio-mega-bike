@@ -39,7 +39,9 @@ module Admin
 
     def cancelar_y_reponer_stock(estado_anterior)
       @order.cancelar_y_reponer_stock!("cancelado por el vendedor")
-      redirect_to admin_order_path(@order), notice: "Estado actualizado y stock repuesto."
+      mail_ok = MailerDeliveryService.deliver(OrderMailer.order_cancelled_customer(@order, por_el_taller: true))
+      @order.log_event!("mail_cliente", "Cancelación: #{mail_ok ? "enviado correctamente" : "fallo el envio"}")
+      redirect_to admin_order_path(@order), notice: "Pedido anulado: stock repuesto y se avisó al cliente por mail."
     rescue ActiveRecord::RecordInvalid => e
       redirect_to admin_order_path(@order), alert: e.record.errors.full_messages.to_sentence
     end

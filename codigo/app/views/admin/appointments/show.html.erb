@@ -15,6 +15,18 @@
       <% if @appointment.notes.present? %>
         <div class="col-12"><strong>Notas:</strong><br><%= @appointment.notes %></div>
       <% end %>
+      <div class="col-md-6"><strong>Estado:</strong><br>
+        <%= @appointment.estado %>
+        <% if @appointment.cancelado? %>
+          (por <%= @appointment.cancelled_by %>, el <%= @appointment.cancelled_at.strftime("%d/%m/%Y %H:%M") %>)
+        <% end %>
+      </div>
     </div>
+    <% if @appointment.cancelable? %>
+      <hr>
+      <%= button_to "Cancelar turno", cancel_admin_appointment_path(@appointment), method: :patch,
+                    class: "btn btn-outline-danger",
+                    form: { onsubmit: "return confirm('¿Cancelar este turno? Se le avisará al cliente por mail.');" } %>
+    <% end %>
   </div>
 </div>

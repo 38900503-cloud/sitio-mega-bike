@@ -1,0 +1,15 @@
+<h1 style="margin:0 0 8px;font-size:24px;color:#17212b;">Tu turno fue cancelado</h1>
+<p style="margin:0 0 24px;color:#68737d;">Hola <strong><%= @appointment.full_name %></strong>,
+  <% if @appointment.cancelled_by == "taller" %>
+    el taller tuvo que cancelar tu turno. Disculpá las molestias.
+  <% else %>
+    confirmamos la cancelación de tu turno.
+  <% end %>
+</p>
+<div style="padding:20px;background:#f6f8f9;border-radius:8px;">
+  <div style="font-size:17px;font-weight:600;margin-bottom:12px;"><%= @appointment.service_type %></div>
+  <div style="margin-bottom:5px;"><strong>Fecha:</strong> <%= @appointment.preferred_date.strftime("%d/%m/%Y") %></div>
+  <div><strong>Horario:</strong> <%= @appointment.preferred_time %></div>
+</div>
+<p style="margin:24px 0 0;">Cuando quieras, podés sacar un turno nuevo desde el sitio.</p>
+<p style="margin:22px 0 0;">Saludos,<br><strong>El equipo de MegaBike</strong></p>

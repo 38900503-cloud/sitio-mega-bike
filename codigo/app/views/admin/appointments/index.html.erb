@@ -25,7 +25,10 @@
               <td class="text-muted"><%= appointment.email %><br><%= appointment.phone.presence || "Sin telefono" %></td>
               <td><%= appointment.service_type %></td>
               <td class="text-muted"><%= appointment.created_at.strftime("%d/%m/%Y %H:%M") %></td>
-              <td><a class="btn btn-sm btn-outline-dark" href="<%= admin_appointment_path(appointment) %>">Ver detalle</a></td>
+              <td>
+                <% if appointment.cancelado? %><span class="badge text-bg-secondary mb-1">Cancelado</span><br><% end %>
+                <a class="btn btn-sm btn-outline-dark" href="<%= admin_appointment_path(appointment) %>">Ver detalle</a>
+              </td>
             </tr>
           <% end %>
         </tbody>

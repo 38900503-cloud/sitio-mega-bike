@@ -91,6 +91,8 @@
               <th>Turno</th>
               <th>Servicio</th>
               <th>Pedido el</th>
+              <th>Estado</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -99,6 +101,22 @@
                 <td><%= appointment.preferred_date.strftime("%d/%m/%Y") %> <%= appointment.preferred_time %></td>
                 <td><%= appointment.service_type %></td>
                 <td><%= appointment.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                <td>
+                  <% if appointment.estado == "Activo" %>
+                    <span class="badge text-bg-success">Activo</span>
+                  <% elsif appointment.estado == "Cancelado" %>
+                    <span class="badge text-bg-secondary">Cancelado</span>
+                  <% else %>
+                    <span class="badge text-bg-light">Realizado</span>
+                  <% end %>
+                </td>
+                <td class="text-end">
+                  <% if appointment.cancelable? %>
+                    <%= button_to "Cancelar turno", cancel_appointment_path(appointment), method: :patch,
+                                  class: "btn btn-sm btn-outline-danger",
+                                  form: { data: { turbo_confirm: "¿Seguro que querés cancelar este turno?" }, onsubmit: "return confirm('¿Seguro que querés cancelar este turno?');" } %>
+                  <% end %>
+                </td>
               </tr>
             <% end %>
           </tbody>

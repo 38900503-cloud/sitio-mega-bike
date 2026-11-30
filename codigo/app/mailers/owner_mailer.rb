@@ -14,6 +14,17 @@ class OwnerMailer < ApplicationMailer
     mail(to: @appointment.email, subject: "Confirmacion de turno - Mega Bike")
   end
 
+  def appointment_cancelled_admin(appointment)
+    @appointment = appointment
+    recipients = ADMIN_EMAILS.split(/,\s*/).reject(&:blank?)
+    mail(to: recipients, subject: "Turno cancelado - Mega Bike")
+  end
+
+  def appointment_cancelled_customer(appointment)
+    @appointment = appointment
+    mail(to: @appointment.email, subject: "Tu turno fue cancelado - Mega Bike")
+  end
+
   def custom_quote_request(custom_quote)
     @custom_quote = custom_quote
     recipients = ADMIN_EMAILS.split(/,\s*/).reject(&:blank?)

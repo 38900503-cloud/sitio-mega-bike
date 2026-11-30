@@ -33,7 +33,11 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :appointments, only: %i[new create]
+  resources :appointments, only: %i[new create] do
+    member do
+      patch :cancel
+    end
+  end
   resources :custom_quotes, only: %i[new create]
 
   get "/faq", to: "faq#index"
@@ -60,7 +64,11 @@ Rails.application.routes.draw do
     resources :products do
       resources :stock_movements, only: %i[index new create]
     end
-    resources :appointments, only: %i[index show]
+    resources :appointments, only: %i[index show] do
+      member do
+        patch :cancel
+      end
+    end
     resources :custom_quotes, only: %i[index show]
   end
 

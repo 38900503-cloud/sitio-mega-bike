@@ -10,7 +10,7 @@ module Admin
       @orders_pending = Order.where(status: "pending").count
       @products_active = Product.where(active: true).count
       @products_low_stock = Product.where(active: true).where("stock <= 3").count
-      @appointments_pending = Appointment.where("preferred_date >= ?", Date.current).count
+      @appointments_pending = Appointment.activos.where("preferred_date >= ?", Date.current).count
     end
   end
 end
