@@ -30,12 +30,12 @@
 
           <div class="mt-2">
             <label class="form-label small">Marca</label>
-            <%= select_tag :brand, options_for_select(@brands.map { |b| [b.name, b.id] }, params[:brand].to_s), class: "form-select" %>
+            <%= select_tag :brand, options_for_select(@brands.map { |b| [b.name, b.id] }, params[:brand].to_s), include_blank: "Todas", class: "form-select" %>
           </div>
 
           <div class="mt-2">
             <label class="form-label small">Categoria / Componente</label>
-            <%= select_tag :category, options_for_select(@categories.map { |c| [c.name, c.id] }, params[:category].to_s), class: "form-select" %>
+            <%= select_tag :category, options_for_select(@categories.map { |c| [c.name, c.id] }, params[:category].to_s), include_blank: "Todas", class: "form-select" %>
           </div>
 
           <div class="mt-2">
