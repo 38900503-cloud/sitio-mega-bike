@@ -34,7 +34,7 @@ class OrdersController < ApplicationController
           @order.errors.add(:base, "El producto #{product.name} no tiene stock suficiente.")
           raise ActiveRecord::Rollback
         end
-        @order.order_items.build(product: product, quantity: item.quantity, unit_price: product.price)
+        @order.order_items.build(product: product, quantity: item.quantity, unit_price: product.precio_final)
       end
       unless @order.errors.any? || @order.save
         raise ActiveRecord::Rollback

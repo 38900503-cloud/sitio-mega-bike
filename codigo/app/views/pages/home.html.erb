@@ -40,13 +40,13 @@
 <div class="mt-5">
   <div class="mb-3">
     <h2 class="h4 fw-bold mb-1">Productos destacados</h2>
-    <div class="text-muted">Esta semana: 10% OFF en destacados.</div>
+    <div class="text-muted">Esta semana: <%= Product::DESCUENTO_DESTACADOS %>% OFF en destacados.</div>
   </div>
 
   <div class="row g-3">
     <% @featured_products.each do |p| %>
       <% price = p.price.to_f %>
-      <% sale = (price * 0.90).round %>
+      <% sale = p.precio_final.to_i %>
 
       <div class="col-12 col-md-6 col-xl-4">
         <div class="card shadow-soft h-100 mbk-featured-card">
@@ -54,7 +54,7 @@
             <% if p.image_url.to_s.strip == "" %>
               <div class="mbk-product-card-img__placeholder"><i class="fa-solid fa-bicycle"></i></div>
             <% end %>
-            <div class="mbk-sale-badge">-10%</div>
+            <div class="mbk-sale-badge">-<%= Product::DESCUENTO_DESTACADOS %>%</div>
           </div>
 
           <div class="card-body">

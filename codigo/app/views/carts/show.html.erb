@@ -23,11 +23,11 @@
           <tbody>
             <% total = 0 %>
             <% @items.each do |it| %>
-              <% subtotal = it.quantity * it.product.price %>
+              <% subtotal = it.quantity * it.product.precio_final %>
               <% total += subtotal %>
               <tr>
-                <td><%= it.product.name %></td>
-                <td class="text-end">$ <%= it.product.price.to_i %></td>
+                <td><%= it.product.name %><% if it.product.en_oferta? %> <span class="badge text-bg-danger">-<%= Product::DESCUENTO_DESTACADOS %>%</span><% end %></td>
+                <td class="text-end">$ <%= it.product.precio_final.to_i %></td>
                 <td class="text-end"><%= it.quantity %></td>
                 <td class="text-end">$ <%= subtotal.to_i %></td>
                 <td class="text-end">

@@ -14,6 +14,27 @@ class Product < ApplicationRecord
 
   after_update :notificar_sin_stock, if: -> { saved_change_to_stock? && stock.zero? }
 
+  # Oferta de la semana: los productos destacados de la home tienen 10% OFF.
+  # El precio con descuento se usa en todo el sitio (catálogo, detalle,
+  # carrito, checkout y el precio que queda guardado en el pedido).
+  DESCUENTO_DESTACADOS = 10
+  CANTIDAD_DESTACADOS = 6
+
+  def self.destacados
+    available.order(:id).limit(CANTIDAD_DESTACADOS)
+  end
+
+  def en_oferta?
+    @en_oferta = Product.destacados.pluck(:id).include?(id) if @en_oferta.nil?
+    @en_oferta
+  end
+
+  def precio_final
+    return price unless en_oferta?
+
+    (price * (100 - DESCUENTO_DESTACADOS) / 100).round
+  end
+
   def image_url?
     image_url.to_s.strip != ""
   end

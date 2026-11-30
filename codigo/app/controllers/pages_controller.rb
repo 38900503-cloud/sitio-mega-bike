@@ -11,7 +11,7 @@ class PagesController < ApplicationController
   ].freeze
 
   def home
-    @featured_products = Product.available.includes(:brand, :category).limit(6)
+    @featured_products = Product.destacados.includes(:brand, :category)
   end
 
   def about; end

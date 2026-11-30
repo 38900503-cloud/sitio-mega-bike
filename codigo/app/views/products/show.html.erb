@@ -23,7 +23,15 @@
     <div class="card shadow-soft">
       <div class="card-body p-4">
         <div class="d-flex align-items-center justify-content-between">
-          <span class="badge mbk-price fs-6">$ <%= @product.price.to_i %></span>
+          <div>
+            <% if @product.en_oferta? %>
+              <div class="text-muted small mbk-price-old">$ <%= @product.price.to_i %></div>
+              <span class="badge mbk-price fs-6">$ <%= @product.precio_final.to_i %></span>
+              <span class="badge text-bg-danger">-<%= Product::DESCUENTO_DESTACADOS %>% esta semana</span>
+            <% else %>
+              <span class="badge mbk-price fs-6">$ <%= @product.price.to_i %></span>
+            <% end %>
+          </div>
           <span class="text-muted">Stock: <%= @product.stock %></span>
         </div>
 
